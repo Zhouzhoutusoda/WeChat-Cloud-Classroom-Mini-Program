@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "header": "/components/header/header"
+  },
+  "navigationStyle": "custom",
+  "backgroundColor": "#0D0D0F",
+  "backgroundColorTop": "#0D0D0F",
+  "backgroundColorBottom": "#1C1C1E"
+}

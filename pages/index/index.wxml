@@ -1,0 +1,202 @@
+<!--  Style Home Page -->
+<view class="page-container">
+  <!-- 毛玻璃导航栏 -->
+  <header title="首页"></header>
+  
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-box" bind:tap="jumpSearch">
+      <view class="search-icon">
+        <text class="search-icon-svg">🔍</text>
+      </view>
+      <text class="search-placeholder">搜索课程</text>
+    </view>
+  </view>
+
+  <!-- 轮播图区域 -->
+  <view class="swiper-section">
+    <!-- 骨架屏 -->
+    <view class="swiper-skeleton" wx:if="{{swiperDataArr.length === 0}}">
+      <view class="skeleton skeleton-image"></view>
+    </view>
+    
+    <!-- 轮播图 -->
+    <swiper 
+      wx:else
+      class="swiper-container"
+      indicator-dots="{{true}}"
+      indicator-color="rgba(255,255,255,0.3)"
+      indicator-active-color="#0A84FF"
+      autoplay="{{true}}"
+      interval="4000"
+      duration="500"
+      circular="{{true}}"
+      ease-function="easeInOutCubic"
+    >
+      <block wx:for="{{swiperDataArr}}" wx:key="index">
+        <swiper-item class="swiper-item">
+          <image 
+            class="swiper-image" 
+            src="{{item.imgUrl}}" 
+            mode="aspectFill"
+          />
+          <view class="swiper-overlay"></view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <!-- 免费课程区块 -->
+  <view class="course-section animate-slide-up animate-delay-1">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <view class="section-indicator"></view>
+        <text class="section-title">免费课程</text>
+      </view>
+      <view class="section-more" bindtap="goToMoreCourse" data-type="free" data-title="免费课程">
+        <text class="more-text">更多</text>
+        <text class="more-arrow">›</text>
+      </view>
+    </view>
+    
+    <!-- 骨架屏 -->
+    <view class="course-grid" wx:if="{{freeCourseList.length === 0}}">
+      <view class="course-card-skeleton" wx:for="{{[1,2]}}" wx:key="*this">
+        <view class="skeleton skeleton-image" style="height: 220rpx;"></view>
+        <view class="skeleton-content">
+          <view class="skeleton skeleton-title"></view>
+          <view class="skeleton skeleton-text skeleton-text-short"></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 课程列表 -->
+    <view class="course-grid" wx:else>
+      <block wx:for="{{freeCourseList}}" wx:key="index">
+        <view 
+          class="course-card animate-scale-in animate-delay-{{index + 1}}" 
+          bindtap="goToDetail" 
+          data-course-id="{{item.courseId}}"
+          hover-class="course-card-hover"
+        >
+          <view class="card-image-wrapper">
+            <image class="card-image" src="{{item.bannerFileUrl||item.coverFileUrl}}" mode="aspectFill"/>
+            <view class="card-image-overlay"></view>
+            <!-- 免费标签 -->
+            <view class="card-tag tag-free" wx:if="{{item.isFree==1}}">免费</view>
+            <view class="card-tag tag-discount" wx:if="{{item.isFree==0&&item.isDiscount==1}}">限时优惠</view>
+          </view>
+          <view class="card-content">
+            <text class="card-title">{{item.courseTitle}}</text>
+            <view class="card-meta">
+              <text class="meta-count">{{item.learningNum}} 人在学</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 优惠课程区块 -->
+  <view class="course-section animate-slide-up animate-delay-2">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <view class="section-indicator indicator-orange"></view>
+        <text class="section-title">限时优惠</text>
+      </view>
+      <view class="section-more" bindtap="goToMoreCourse" data-type="discount" data-title="限时优惠">
+        <text class="more-text">更多</text>
+        <text class="more-arrow">›</text>
+      </view>
+    </view>
+    
+    <!-- 骨架屏 -->
+    <view class="course-grid" wx:if="{{discountCourseList.length === 0}}">
+      <view class="course-card-skeleton" wx:for="{{[1,2]}}" wx:key="*this">
+        <view class="skeleton skeleton-image" style="height: 220rpx;"></view>
+        <view class="skeleton-content">
+          <view class="skeleton skeleton-title"></view>
+          <view class="skeleton skeleton-text skeleton-text-short"></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 课程列表 -->
+    <view class="course-grid" wx:else>
+      <block wx:for="{{discountCourseList}}" wx:key="index">
+        <view 
+          class="course-card animate-scale-in animate-delay-{{index + 1}}" 
+          bindtap="goToDetail" 
+          data-course-id="{{item.courseId}}"
+          hover-class="course-card-hover"
+        >
+          <view class="card-image-wrapper">
+            <image class="card-image" src="{{item.bannerFileUrl||item.coverFileUrl}}" mode="aspectFill"/>
+            <view class="card-image-overlay"></view>
+            <view class="card-tag tag-free" wx:if="{{item.isFree==1}}">免费</view>
+            <view class="card-tag tag-discount" wx:if="{{item.isFree==0&&item.isDiscount==1}}">限时优惠</view>
+          </view>
+          <view class="card-content">
+            <text class="card-title">{{item.courseTitle}}</text>
+            <view class="card-meta">
+              <text class="meta-count">{{item.learningNum}} 人在学</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 精品课程区块 -->
+  <view class="course-section animate-slide-up animate-delay-3">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <view class="section-indicator indicator-purple"></view>
+        <text class="section-title">精品课程</text>
+      </view>
+      <view class="section-more" bindtap="goToMoreCourse" data-type="boutique" data-title="精品课程">
+        <text class="more-text">更多</text>
+        <text class="more-arrow">›</text>
+      </view>
+    </view>
+    
+    <!-- 骨架屏 -->
+    <view class="course-grid" wx:if="{{boutiqueCourseList.length === 0}}">
+      <view class="course-card-skeleton" wx:for="{{[1,2]}}" wx:key="*this">
+        <view class="skeleton skeleton-image" style="height: 220rpx;"></view>
+        <view class="skeleton-content">
+          <view class="skeleton skeleton-title"></view>
+          <view class="skeleton skeleton-text skeleton-text-short"></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 课程列表 -->
+    <view class="course-grid" wx:else>
+      <block wx:for="{{boutiqueCourseList}}" wx:key="index">
+        <view 
+          class="course-card animate-scale-in animate-delay-{{index + 1}}" 
+          bindtap="goToDetail" 
+          data-course-id="{{item.courseId}}"
+          hover-class="course-card-hover"
+        >
+          <view class="card-image-wrapper">
+            <image class="card-image" src="{{item.bannerFileUrl||item.coverFileUrl}}" mode="aspectFill"/>
+            <view class="card-image-overlay"></view>
+            <view class="card-tag tag-free" wx:if="{{item.isFree==1}}">免费</view>
+            <view class="card-tag tag-discount" wx:if="{{item.isFree==0&&item.isDiscount==1}}">限时优惠</view>
+          </view>
+          <view class="card-content">
+            <text class="card-title">{{item.courseTitle}}</text>
+            <view class="card-meta">
+              <text class="meta-count">{{item.learningNum}} 人在学</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-bottom"></view>
+</view>

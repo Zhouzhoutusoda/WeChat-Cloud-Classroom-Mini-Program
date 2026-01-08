@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/course/course",
+    "pages/personal/personal",
+    "pages/search/search",
+    "components/header/header",
+    "pages/courseDetail/courseDetail",
+    "pages/courseList/courseList",
+    "pages/favorites/favorites",
+    "pages/login/login",
+    "pages/my/information/information",
+    "pages/zhuce/signup"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "在线云课堂",
+    "navigationBarBackgroundColor": "#0D0D0F",
+    "navigationStyle": "custom",
+    "backgroundColor": "#0D0D0F",
+    "backgroundTextStyle": "light",
+    "backgroundColorTop": "#0D0D0F",
+    "backgroundColorBottom": "#1C1C1E"
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {},
+  "tabBar": {
+    "color": "#FFFFFF",
+    "selectedColor": "#5985E1",
+    "backgroundColor": "#1C1C1E",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "/assets/shouye.png",
+        "selectedIconPath": "/assets/shouye1.png"
+      },
+      {
+        "pagePath": "pages/course/course",
+        "text": "课程",
+        "iconPath": "/assets/kecheng.png",
+        "selectedIconPath": "/assets/kecheng1.png"
+      },
+      {
+        "pagePath": "pages/personal/personal",
+        "text": "我的",
+        "iconPath": "/assets/wode.png",
+        "selectedIconPath": "/assets/wode1.png"
+      }
+    ]
+  }
+}

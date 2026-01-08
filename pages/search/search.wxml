@@ -1,0 +1,128 @@
+<!-- 🍎 Apple Style Search Page -->
+<view class="page-container">
+  <!-- 固定顶部区域（状态栏 + 导航栏） -->
+  <view class="fixed-header" style="height: {{statusBarHeight + navBarHeight}}px;">
+    <!-- 状态栏占位 -->
+    <view class="status-bar-placeholder" style="height: {{statusBarHeight}}px;"></view>
+    <!-- 毛玻璃导航栏 -->
+    <view class="nav-bar" style="height: {{navBarHeight}}px;">
+      <view class="nav-back" bindtap="goBack">
+        <text class="back-icon">‹</text>
+      </view>
+      <text class="nav-title">搜索</text>
+      <view class="nav-placeholder"></view>
+    </view>
+  </view>
+  
+  <!-- 搜索栏 -->
+  <view class="search-section" style="padding-top: {{statusBarHeight + navBarHeight + 16}}px;">
+    <view class="search-box {{isFocused ? 'search-box-focused' : ''}}">
+      <view class="search-icon">
+        <text class="icon-text">🔍</text>
+      </view>
+      <input 
+        class="search-input" 
+        type="text" 
+        placeholder="搜索你感兴趣的课程" 
+        placeholder-class="search-placeholder"
+        bindconfirm="valueData"
+        bindfocus="onFocus"
+        bindblur="onBlur"
+        confirm-type="search"
+        value="{{searchValue}}"
+        focus="{{true}}"
+      />
+      <view class="search-clear" wx:if="{{searchValue}}" bindtap="clearSearch">
+        <text class="clear-icon">✕</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 搜索结果列表 -->
+  <view class="search-results" wx:if="{{searchResultList.length > 0}}">
+    <view class="results-header">
+      <text class="results-title">搜索结果</text>
+      <text class="results-count">共 {{searchResultList.length}} 个结果</text>
+    </view>
+    
+    <view class="results-list">
+      <block wx:for="{{searchResultList}}" wx:key="index">
+        <view 
+          class="result-item animate-slide-up animate-delay-{{index + 1}}"
+          hover-class="result-item-hover"
+          bindtap="goToDetail"
+          data-course-id="{{item.courseId}}"
+        >
+          <view class="item-cover">
+            <image class="cover-image" src="{{item.bannerFileUrl||item.coverFileUrl}}" mode="aspectFill"/>
+            <view class="cover-duration" wx:if="{{item.duration}}">
+              <text class="duration-text">{{item.durationText || '课程'}}</text>
+            </view>
+          </view>
+          <view class="item-content">
+            <text class="item-title">{{item.courseTitle}}</text>
+            <view class="item-meta">
+              <view class="meta-tag" wx:if="{{item.isFree == 1}}">
+                <text class="tag-text">免费</text>
+              </view>
+              <view class="meta-tag meta-tag-discount" wx:if="{{item.isDiscount == 1}}">
+                <text class="tag-text">优惠</text>
+              </view>
+              <text class="meta-learner">{{item.learningNum || 0}} 人在学</text>
+            </view>
+            <view class="item-teacher" wx:if="{{item.teacherName}}">
+              <text class="teacher-name">讲师: {{item.teacherName}}</text>
+            </view>
+          </view>
+          <view class="item-arrow">
+            <text class="arrow-icon">›</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 空状态 - 初始状态 -->
+  <view class="empty-state" wx:if="{{searchResultList.length === 0 && !hasSearched}}">
+    <view class="empty-illustration">
+      <view class="illustration-circle">
+        <text class="illustration-icon">🔍</text>
+      </view>
+      <view class="illustration-dots">
+        <view class="dot dot-1"></view>
+        <view class="dot dot-2"></view>
+        <view class="dot dot-3"></view>
+      </view>
+    </view>
+    <text class="empty-title">发现精彩课程</text>
+    <text class="empty-desc">输入关键词，探索你感兴趣的内容</text>
+    
+    <!-- 热门搜索 -->
+    <view class="hot-search">
+      <text class="hot-title">热门搜索</text>
+      <view class="hot-tags">
+        <view class="hot-tag" bindtap="quickSearch" data-keyword="前端">前端开发</view>
+        <view class="hot-tag" bindtap="quickSearch" data-keyword="Python">Python</view>
+        <view class="hot-tag" bindtap="quickSearch" data-keyword="Java">Java</view>
+        <view class="hot-tag" bindtap="quickSearch" data-keyword="人工智能">人工智能</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态 - 无搜索结果 -->
+  <view class="empty-state empty-no-result" wx:if="{{searchResultList.length === 0 && hasSearched}}">
+    <view class="empty-illustration">
+      <view class="illustration-circle illustration-circle-sad">
+        <text class="illustration-icon">😔</text>
+      </view>
+    </view>
+    <text class="empty-title">未找到相关课程</text>
+    <text class="empty-desc">换个关键词试试吧</text>
+    <view class="empty-action" bindtap="clearSearch">
+      <text class="action-text">清空重新搜索</text>
+    </view>
+  </view>
+  
+  <!-- 底部安全区域 -->
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,136 @@
+<!-- 🍎 Apple Style Personal Page -->
+<view class="page-container">
+  <!-- 毛玻璃导航栏 -->
+  <header title="我的"></header>
+  
+  <!-- 顶部渐变背景 -->
+  <view class="header-bg">
+    <view class="bg-gradient"></view>
+    <view class="bg-pattern"></view>
+  </view>
+  
+  <!-- 用户信息卡片 -->
+  <view class="profile-section">
+    <view class="profile-card">
+      <!-- 头像区域 -->
+      <view class="avatar-wrapper" bindtap="onAvatarTap">
+        <view class="avatar-btn">
+          <image 
+            class="avatar-image" 
+            src="{{login.avatarUrl || '/assets/wode.png'}}" 
+            mode="aspectFill"
+          />
+          <view class="avatar-ring"></view>
+        </view>
+        <view class="avatar-badge" wx:if="{{login.show}}">
+          <text class="badge-icon">✓</text>
+        </view>
+        <!-- 未登录时显示点击提示 -->
+        <view class="login-hint" wx:if="{{!login.show}}">
+          <text class="hint-text">点击登录</text>
+        </view>
+      </view>
+      
+      <!-- 用户名 -->
+      <view class="user-info">
+        <text class="user-name">{{login.username || '未登录'}}</text>
+        <text class="user-status" wx:if="{{login.show}}">已认证用户</text>
+        <text class="user-status" wx:else>登录后享受更多功能</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 功能列表区块 -->
+  <view class="menu-section">
+    <!-- 第一组菜单 -->
+    <view class="menu-group">
+      <view class="menu-group-title">账户设置</view>
+      <view class="menu-card">
+        <button class="menu-item" hover-class="menu-item-hover" bindtap="basicClick">
+          <view class="item-left">
+            <view class="item-icon icon-info">
+              <text class="icon-emoji">👤</text>
+            </view>
+            <text class="item-text">基本信息</text>
+          </view>
+          <view class="item-right">
+            <text class="item-arrow">›</text>
+          </view>
+        </button>
+        
+        <view class="menu-divider"></view>
+        
+        <button class="menu-item" hover-class="menu-item-hover" bindtap="goToFavorites">
+          <view class="item-left">
+            <view class="item-icon icon-favorite">
+              <text class="icon-emoji">⭐</text>
+            </view>
+            <text class="item-text">我的收藏</text>
+          </view>
+          <view class="item-right">
+            <text class="item-badge" wx:if="{{favoritesCount > 0}}">{{favoritesCount}}</text>
+            <text class="item-arrow">›</text>
+          </view>
+        </button>
+      </view>
+    </view>
+    
+    <!-- 第二组菜单 -->
+    <view class="menu-group">
+      <view class="menu-group-title">更多服务</view>
+      <view class="menu-card">
+        <button class="menu-item" hover-class="menu-item-hover" open-type="share">
+          <view class="item-left">
+            <view class="item-icon icon-share">
+              <text class="icon-emoji">🔗</text>
+            </view>
+            <text class="item-text">分享好友</text>
+          </view>
+          <view class="item-right">
+            <text class="item-arrow">›</text>
+          </view>
+        </button>
+        
+        <view class="menu-divider"></view>
+        
+        <button class="menu-item" hover-class="menu-item-hover" open-type="contact">
+          <view class="item-left">
+            <view class="item-icon icon-service">
+              <text class="icon-emoji">💬</text>
+            </view>
+            <text class="item-text">在线客服</text>
+          </view>
+          <view class="item-right">
+            <text class="item-arrow">›</text>
+          </view>
+        </button>
+      </view>
+    </view>
+    
+    <!-- 退出登录 -->
+    <view class="menu-group" wx:if="{{login.show}}">
+      <view class="menu-card">
+        <button class="menu-item menu-item-logout" hover-class="menu-item-hover" bindtap="handleLogout">
+          <view class="item-left">
+            <view class="item-icon icon-logout">
+              <text class="icon-emoji">🚪</text>
+            </view>
+            <text class="item-text item-text-logout">退出登录</text>
+          </view>
+          <view class="item-right">
+            <text class="item-arrow">›</text>
+          </view>
+        </button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 底部版本信息 -->
+  <view class="footer-info">
+    <text class="version-text">在线云课堂 v1.0.0</text>
+    <text class="copyright-text">© 2024 All Rights Reserved</text>
+  </view>
+  
+  <!-- 底部安全区域 -->
+  <view class="safe-bottom"></view>
+</view>

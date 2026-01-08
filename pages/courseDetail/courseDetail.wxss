@@ -1,0 +1,447 @@
+/**
+ * 🍎 Apple Style Course Detail Page Styles
+ * 课程详情样式 - 深色主题 / 卡片布局 / 底部操作栏
+ */
+
+/* ============================================
+   📦 页面容器
+   ============================================ */
+.page-container {
+  min-height: 100vh;
+  background: #0D0D0F;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ============================================
+   🧭 固定顶部区域
+   ============================================ */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: #0D0D0F;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding-left: 16rpx;
+  padding-right: 16rpx;
+  background: #0D0D0F;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.nav-back:active {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(0.95);
+}
+
+.back-icon {
+  font-size: 48rpx;
+  color: #FFFFFF;
+  line-height: 1;
+  margin-left: -4rpx;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.nav-placeholder {
+  width: 72rpx;
+}
+
+/* ============================================
+   🎯 课程头部
+   ============================================ */
+.course-header {
+  padding: 24rpx 32rpx 32rpx;
+}
+
+.header-tags {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 10rpx;
+  gap: 6rpx;
+}
+
+.tag-free {
+  background: linear-gradient(135deg, rgba(48, 209, 88, 0.2), rgba(52, 199, 89, 0.1));
+  border: 1rpx solid rgba(48, 209, 88, 0.3);
+}
+
+.tag-discount {
+  background: linear-gradient(135deg, rgba(255, 159, 10, 0.2), rgba(255, 204, 0, 0.1));
+  border: 1rpx solid rgba(255, 159, 10, 0.3);
+}
+
+.tag-icon {
+  font-size: 22rpx;
+}
+
+.tag-text {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.course-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.35;
+  margin-bottom: 20rpx;
+}
+
+.course-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.meta-icon {
+  font-size: 26rpx;
+}
+
+.meta-text {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.meta-divider {
+  width: 6rpx;
+  height: 6rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+/* ============================================
+   📏 分割线
+   ============================================ */
+.section-divider {
+  height: 16rpx;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   📦 内容区块
+   ============================================ */
+.section-card {
+  padding: 28rpx 32rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-indicator {
+  width: 6rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #0A84FF, #64D2FF);
+  border-radius: 3rpx;
+  margin-right: 14rpx;
+}
+
+.section-indicator.indicator-purple {
+  background: linear-gradient(180deg, #BF5AF2, #DA8FFF);
+}
+
+.section-title {
+  flex: 1;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.section-content {
+  background: rgba(28, 28, 30, 0.6);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+/* 课程简介文字 - 强制白色 */
+.intro-text {
+  font-size: 28rpx;
+  color: #FFFFFF !important;
+  line-height: 1.7;
+}
+
+/* 覆盖rich-text内部样式 */
+.section-content rich-text {
+  color: #FFFFFF !important;
+}
+
+/* ============================================
+   📚 章节列表
+   ============================================ */
+.chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.chapter-item {
+  background: #1C1C1E;
+  border-radius: 16rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+  opacity: 0;
+  animation: slideInRight 0.4s ease forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.chapter-header {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.chapter-number {
+  width: 48rpx;
+  height: 48rpx;
+  background: linear-gradient(135deg, #0A84FF, #409CFF);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.number-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.chapter-name {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 课时列表 */
+.lessons-list {
+  padding: 0 20rpx 12rpx;
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.04);
+}
+
+.lesson-item:last-child {
+  border-bottom: none;
+}
+
+.lesson-icon {
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14rpx;
+}
+
+.play-icon {
+  width: 20rpx;
+  height: 20rpx;
+  opacity: 0.6;
+}
+
+.lesson-info {
+  flex: 1;
+}
+
+.lesson-title {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.lesson-status {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-icon {
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* 空状态 */
+.empty-chapters {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 12rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============================================
+   📱 底部占位
+   ============================================ */
+.bottom-placeholder {
+  height: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+/* ============================================
+   🔘 底部操作栏
+   ============================================ */
+.footer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: rgba(28, 28, 30, 0.95);
+  backdrop-filter: saturate(180%) blur(40rpx);
+  -webkit-backdrop-filter: saturate(180%) blur(40rpx);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.08);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  height: 110rpx;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+
+.footer-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110rpx;
+  height: 100%;
+  transition: all 0.2s ease;
+}
+
+/* 分享按钮样式重置 */
+.share-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.action-hover {
+  opacity: 0.6;
+}
+
+.action-icon {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.action-text {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 收藏按钮激活状态 */
+.action-active .action-icon {
+  color: #FFD60A;
+}
+
+.action-active .action-text {
+  color: #FFD60A;
+}
+
+.footer-main-btn {
+  flex: 1;
+  height: 84rpx;
+  background: linear-gradient(135deg, #FF9F0A, #FFCC00);
+  border-radius: 42rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 159, 10, 0.4);
+  transition: all 0.3s ease;
+}
+
+.main-btn-hover {
+  transform: scale(0.97);
+  box-shadow: 0 4rpx 16rpx rgba(255, 159, 10, 0.6);
+}
+
+.main-btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  letter-spacing: 2rpx;
+}

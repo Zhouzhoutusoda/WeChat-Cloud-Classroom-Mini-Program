@@ -1,0 +1,8 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "课程详情",
+  "navigationStyle": "custom",
+  "backgroundColor": "#0D0D0F",
+  "backgroundColorTop": "#0D0D0F",
+  "backgroundColorBottom": "#0D0D0F"
+}

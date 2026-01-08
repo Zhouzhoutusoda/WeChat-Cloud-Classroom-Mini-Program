@@ -1,0 +1,374 @@
+/**
+ * 🍎 Apple Style Login Page Styles
+ * 登录页样式 - 深色主题 / 渐变背景 / 毛玻璃卡片
+ */
+
+/* ============================================
+   📦 页面容器
+   ============================================ */
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0D0D0F 0%, #1C1C1E 50%, #0D0D0F 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64rpx 32rpx;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   🎨 背景装饰
+   ============================================ */
+.bg-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80rpx);
+}
+
+.bg-circle-1 {
+  width: 400rpx;
+  height: 400rpx;
+  background: rgba(10, 132, 255, 0.3);
+  top: -100rpx;
+  right: -100rpx;
+  animation: float1 8s ease-in-out infinite;
+}
+
+.bg-circle-2 {
+  width: 300rpx;
+  height: 300rpx;
+  background: rgba(191, 90, 242, 0.25);
+  bottom: 200rpx;
+  left: -100rpx;
+  animation: float2 10s ease-in-out infinite;
+}
+
+.bg-circle-3 {
+  width: 250rpx;
+  height: 250rpx;
+  background: rgba(100, 210, 255, 0.2);
+  bottom: -50rpx;
+  right: 100rpx;
+  animation: float3 12s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30rpx, 40rpx); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(40rpx, -30rpx); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20rpx, -40rpx); }
+}
+
+/* ============================================
+   📝 登录表单容器
+   ============================================ */
+.login-wrapper {
+  width: 100%;
+  max-width: 650rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+/* ============================================
+   🎯 头部区域
+   ============================================ */
+.header-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 64rpx;
+}
+
+.logo-wrapper {
+  margin-bottom: 32rpx;
+}
+
+.logo-circle {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.3), rgba(191, 90, 242, 0.2));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16rpx 48rpx rgba(10, 132, 255, 0.3);
+}
+
+.logo-icon {
+  font-size: 72rpx;
+}
+
+.header-title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 16rpx;
+  letter-spacing: 2rpx;
+}
+
+.header-subtitle {
+  font-size: 30rpx;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1rpx;
+}
+
+/* ============================================
+   📋 表单区域
+   ============================================ */
+.form-section {
+  width: 100%;
+  background: rgba(28, 28, 30, 0.7);
+  backdrop-filter: saturate(180%) blur(40rpx);
+  -webkit-backdrop-filter: saturate(180%) blur(40rpx);
+  border-radius: 32rpx;
+  padding: 48rpx 40rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16rpx 64rpx rgba(0, 0, 0, 0.4);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 20rpx;
+  padding: 8rpx 24rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: rgba(10, 132, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 8rpx rgba(10, 132, 255, 0.1);
+}
+
+.input-icon {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-emoji {
+  font-size: 36rpx;
+  opacity: 0.7;
+}
+
+.input-field {
+  flex: 1;
+  height: 88rpx;
+  font-size: 32rpx;
+  color: #FFFFFF;
+  background: transparent;
+}
+
+.input-placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   🔘 按钮
+   ============================================ */
+.btn-primary {
+  width: 100%;
+  height: 100rpx;
+  background: linear-gradient(135deg, #0A84FF, #409CFF);
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  box-shadow: 0 8rpx 32rpx rgba(10, 132, 255, 0.4);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-bottom: 32rpx;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary-hover {
+  transform: scale(0.97);
+  box-shadow: 0 4rpx 24rpx rgba(10, 132, 255, 0.6);
+}
+
+.btn-text {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 8rpx;
+}
+
+/* ============================================
+   🔗 选项行
+   ============================================ */
+.options-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+}
+
+.option-item {
+  padding: 16rpx 24rpx;
+}
+
+.option-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s ease;
+}
+
+.option-item:active .option-text {
+  color: #0A84FF;
+}
+
+.option-divider {
+  width: 1rpx;
+  height: 28rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+   🌐 底部区域
+   ============================================ */
+.footer-section {
+  width: 100%;
+  margin-top: 64rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.social-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 48rpx;
+}
+
+.social-title {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 24rpx;
+}
+
+.social-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+/* 微信登录按钮 */
+.social-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+}
+
+.social-icon-btn::after {
+  border: none;
+}
+
+.social-icon-wrapper {
+  width: 96rpx;
+  height: 96rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+  margin-bottom: 12rpx;
+}
+
+.social-icon-wechat {
+  background: linear-gradient(135deg, rgba(7, 193, 96, 0.3), rgba(7, 193, 96, 0.15));
+  border-color: rgba(7, 193, 96, 0.3);
+}
+
+.social-icon-btn:active .social-icon-wrapper {
+  background: rgba(7, 193, 96, 0.4);
+  transform: scale(0.95);
+}
+
+.social-icon-emoji {
+  font-size: 44rpx;
+}
+
+.social-icon-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.social-icon {
+  font-size: 40rpx;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.25);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ============================================
+   🎬 动画
+   ============================================ */
+.animate-fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease 0.2s forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}

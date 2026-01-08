@@ -1,0 +1,12 @@
+<!--components/header/header.wxml-->
+<!-- 🍎 Apple Style Glass Navigation Bar -->
+
+<!-- 毛玻璃导航栏 -->
+<view class="header" style="padding-top: {{statusBarHeight}}px;">
+  <view class="header-content">
+    <view class="header-title">{{title}}</view>
+  </view>
+</view>
+
+<!-- 占位符 - 防止内容被导航栏遮挡 -->
+<view class="header-placeholder" style="height: {{navBarHeight}}px;"></view>

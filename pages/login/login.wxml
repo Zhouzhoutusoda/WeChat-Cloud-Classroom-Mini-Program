@@ -1,0 +1,147 @@
+<!-- 🍎 Apple Style Login Page -->
+<view class="page-container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="bg-circle bg-circle-1"></view>
+    <view class="bg-circle bg-circle-2"></view>
+    <view class="bg-circle bg-circle-3"></view>
+  </view>
+  
+  <!-- 登录表单 -->
+  <view class="login-wrapper" wx:if="{{islogin==1}}">
+    <!-- 头部区域 -->
+    <view class="header-section animate-fade-in">
+      <view class="logo-wrapper">
+        <view class="logo-circle">
+          <text class="logo-icon">📚</text>
+        </view>
+      </view>
+      <text class="header-title">欢迎回来</text>
+      <text class="header-subtitle">登录您的账户继续学习</text>
+    </view>
+    
+    <!-- 表单区域 -->
+    <view class="form-section animate-slide-up">
+      <view class="input-group">
+        <view class="input-wrapper">
+          <view class="input-icon">
+            <text class="icon-emoji">👤</text>
+          </view>
+          <input 
+            class="input-field" 
+            type="text" 
+            bindinput="inputiphone1" 
+            maxlength="20" 
+            placeholder="请输入账号/手机号" 
+            placeholder-class="input-placeholder"
+            value="{{strloginUser}}"
+          />
+        </view>
+        
+        <view class="input-wrapper">
+          <view class="input-icon">
+            <text class="icon-emoji">🔒</text>
+          </view>
+          <input 
+            class="input-field" 
+            password="{{true}}" 
+            bindinput="password1" 
+            placeholder="请输入密码" 
+            placeholder-class="input-placeholder"
+            value="{{strloginpassword}}"
+          />
+        </view>
+      </view>
+      
+      <!-- 登录按钮 -->
+      <button class="btn-primary" hover-class="btn-primary-hover" bindtap="login">
+        <text class="btn-text">登 录</text>
+      </button>
+      
+      <!-- 其他选项 -->
+      <view class="options-row">
+        <view class="option-item" bindtap="register">
+          <text class="option-text">注册新账户</text>
+        </view>
+        <view class="option-divider"></view>
+        <view class="option-item">
+          <text class="option-text">忘记密码?</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部装饰 -->
+    <view class="footer-section">
+      <view class="social-login">
+        <text class="social-title">其他登录方式</text>
+        <view class="social-icons">
+          <button 
+            class="social-icon-btn" 
+            open-type="getPhoneNumber" 
+            bindgetphonenumber="getPhoneNumber"
+          >
+            <view class="social-icon-wrapper social-icon-wechat">
+              <text class="social-icon-emoji">💬</text>
+            </view>
+            <text class="social-icon-text">微信手机号登录</text>
+          </button>
+        </view>
+      </view>
+      <text class="footer-text">登录即表示同意《用户协议》和《隐私政策》</text>
+    </view>
+  </view>
+  
+  <!-- 注册表单（简化版，跳转到注册页） -->
+  <view class="login-wrapper" wx:else="{{islogin==3}}">
+    <view class="header-section animate-fade-in">
+      <view class="logo-wrapper">
+        <view class="logo-circle">
+          <text class="logo-icon">✨</text>
+        </view>
+      </view>
+      <text class="header-title">创建账户</text>
+      <text class="header-subtitle">开始您的学习之旅</text>
+    </view>
+    
+    <view class="form-section animate-slide-up">
+      <view class="input-group">
+        <view class="input-wrapper">
+          <view class="input-icon">
+            <text class="icon-emoji">👤</text>
+          </view>
+          <input 
+            class="input-field" 
+            type="text" 
+            bindinput="inputiphone2" 
+            maxlength="11" 
+            placeholder="请输入帐号" 
+            placeholder-class="input-placeholder"
+          />
+        </view>
+        
+        <view class="input-wrapper">
+          <view class="input-icon">
+            <text class="icon-emoji">🔒</text>
+          </view>
+          <input 
+            class="input-field" 
+            password="{{true}}" 
+            bindinput="password2" 
+            placeholder="请输入密码" 
+            placeholder-class="input-placeholder"
+          />
+        </view>
+      </view>
+      
+      <button class="btn-primary" hover-class="btn-primary-hover" bindtap="zhuce">
+        <text class="btn-text">注 册</text>
+      </button>
+      
+      <view class="options-row">
+        <view class="option-item" bindtap="denglu">
+          <text class="option-text">已有账户? 立即登录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

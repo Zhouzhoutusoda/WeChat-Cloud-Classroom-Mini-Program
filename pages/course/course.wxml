@@ -1,0 +1,84 @@
+<!-- 🍎 Apple Style Course Page -->
+<view class="page-container">
+  <!-- 毛玻璃导航栏 -->
+  <header title="课程"></header>
+  
+  <!-- Tab 导航区域 -->
+  <view class="tab-section">
+    <!-- 骨架屏 -->
+    <view class="tab-skeleton" wx:if="{{subListArr.length === 0}}">
+      <view class="skeleton-tab" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+        <view class="skeleton" style="width: 120rpx; height: 36rpx; border-radius: 18rpx;"></view>
+      </view>
+    </view>
+    
+    <!-- Tab 内容 -->
+    <van-tabs 
+      wx:else
+      active="{{ active }}" 
+      bind:change="onChange"
+      color="#0A84FF"
+      title-inactive-color="rgba(255,255,255,0.5)"
+      title-active-color="#FFFFFF"
+      line-width="40rpx"
+      line-height="6rpx"
+      swipeable
+      animated
+      custom-class="custom-tabs"
+      nav-class="custom-tabs-nav"
+    >
+      <block wx:for="{{subListArr}}" wx:key="index">
+        <van-tab title="{{item.subjectTitle}}" custom-class="custom-tab-panel">
+          <view class="course-detail-card animate-fade-in">
+            <!-- 课程封面 -->
+            <view class="detail-cover">
+              <image 
+                class="cover-image" 
+                src="{{item.bannerFileUrl}}" 
+                mode="aspectFill"
+              />
+              <view class="cover-overlay"></view>
+              <view class="cover-badge">
+                <text class="badge-text">{{item.subjectTitle}}</text>
+              </view>
+            </view>
+            
+            <!-- 课程信息 -->
+            <view class="detail-content">
+              <view class="detail-header">
+                <text class="detail-title">{{item.subjectTitle}}</text>
+              </view>
+              
+              <view class="detail-divider"></view>
+              
+              <view class="detail-description">
+                <text class="description-label">课程简介</text>
+                <text class="description-text">{{item.subjectDesc || '暂无简介'}}</text>
+              </view>
+              
+              <!-- 操作按钮 -->
+              <view class="detail-actions">
+                <view class="action-btn action-btn-primary">
+                  <text class="btn-text">立即学习</text>
+                </view>
+                <view class="action-btn action-btn-secondary">
+                  <text class="btn-text-secondary">收藏课程</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </van-tab>
+      </block>
+    </van-tabs>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{subListArr.length === 0 && !loading}}">
+    <view class="empty-icon">📚</view>
+    <text class="empty-title">暂无课程</text>
+    <text class="empty-desc">课程内容正在准备中，敬请期待</text>
+  </view>
+  
+  <!-- 底部安全区域 -->
+  <view class="safe-bottom"></view>
+</view>

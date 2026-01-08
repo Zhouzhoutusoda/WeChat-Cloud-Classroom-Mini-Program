@@ -1,0 +1,86 @@
+<!-- 🍎 Apple Style Favorites Page -->
+<view class="page-container">
+  <!-- 固定顶部区域（状态栏 + 导航栏） -->
+  <view class="fixed-header" style="height: {{statusBarHeight + navBarHeight}}px;">
+    <!-- 状态栏占位 -->
+    <view class="status-bar-placeholder" style="height: {{statusBarHeight}}px;"></view>
+    <!-- 导航栏 -->
+    <view class="nav-bar" style="height: {{navBarHeight}}px;">
+      <view class="nav-back" bindtap="goBack">
+        <text class="back-icon">‹</text>
+      </view>
+      <text class="nav-title">我的收藏</text>
+      <view class="nav-placeholder"></view>
+    </view>
+  </view>
+  
+  <!-- 内容区域 -->
+  <view class="content-section" style="padding-top: {{statusBarHeight + navBarHeight + 16}}px;">
+    <!-- 收藏数量提示 -->
+    <view class="list-header" wx:if="{{favoritesList.length > 0}}">
+      <text class="list-count">共收藏 {{favoritesList.length}} 个课程</text>
+      <view class="clear-btn" bindtap="clearAllFavorites">
+        <text class="clear-text">清空</text>
+      </view>
+    </view>
+    
+    <!-- 骨架屏 -->
+    <view class="course-list" wx:if="{{loading}}">
+      <view class="course-item-skeleton" wx:for="{{[1,2,3]}}" wx:key="*this">
+        <view class="skeleton skeleton-image"></view>
+        <view class="skeleton-content">
+          <view class="skeleton skeleton-title"></view>
+          <view class="skeleton skeleton-text"></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 收藏列表 -->
+    <view class="course-list" wx:if="{{!loading && favoritesList.length > 0}}">
+      <view 
+        class="course-item animate-fade-in" 
+        style="animation-delay: {{index * 0.05}}s;"
+        wx:for="{{favoritesList}}" 
+        wx:key="courseId"
+      >
+        <view class="item-main" bindtap="goToDetail" data-course-id="{{item.courseId}}" hover-class="item-hover">
+          <view class="item-cover">
+            <image class="cover-image" src="{{item.bannerFileUrl||item.coverFileUrl}}" mode="aspectFill"/>
+            <view class="cover-tag tag-free" wx:if="{{item.isFree == 1}}">免费</view>
+            <view class="cover-tag tag-discount" wx:if="{{item.isFree == 0 && item.isDiscount == 1}}">优惠</view>
+          </view>
+          <view class="item-info">
+            <text class="item-title">{{item.courseTitle}}</text>
+            <view class="item-meta">
+              <text class="meta-text">{{item.learningNum || 0}} 人在学</text>
+            </view>
+            <view class="item-time">
+              <text class="time-text">收藏于 {{item.addTime}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="item-action" bindtap="removeFavorite" data-course-id="{{item.courseId}}" data-course-title="{{item.courseTitle}}">
+          <text class="action-icon">✕</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && favoritesList.length === 0}}">
+      <view class="empty-illustration">
+        <view class="illustration-circle">
+          <text class="illustration-icon">⭐</text>
+        </view>
+      </view>
+      <text class="empty-title">暂无收藏</text>
+      <text class="empty-desc">浏览课程时点击收藏，下次找课更方便</text>
+      <view class="empty-action" bindtap="goBack">
+        <text class="action-text">去看看课程</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 底部安全区域 -->
+  <view class="safe-bottom"></view>
+</view>
+

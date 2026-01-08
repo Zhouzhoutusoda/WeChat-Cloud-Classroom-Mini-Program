@@ -1,0 +1,171 @@
+<!-- 🍎 Apple Style Signup Page -->
+<view class="page-container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="bg-circle bg-circle-1"></view>
+    <view class="bg-circle bg-circle-2"></view>
+  </view>
+  
+  <!-- 返回按钮 -->
+  <view class="back-btn" bindtap="back">
+    <text class="back-icon">‹</text>
+    <text class="back-text">返回</text>
+  </view>
+  
+  <!-- 头部 -->
+  <view class="header-section">
+    <text class="header-title">创建账户</text>
+    <text class="header-subtitle">填写以下信息完成注册</text>
+  </view>
+  
+  <!-- 表单区域 -->
+  <view class="form-section">
+    <view class="form-card">
+      <!-- 手机号 -->
+      <view class="input-group">
+        <view class="input-label">
+          <text class="label-icon">📱</text>
+          <text class="label-text">手机号</text>
+        </view>
+        <view class="input-row">
+          <view class="input-wrapper flex-1">
+            <input 
+              class="input-field" 
+              type="number" 
+              placeholder="请输入手机号" 
+              placeholder-class="input-placeholder"
+              bindinput="onInputMobile"
+              maxlength="11"
+            />
+          </view>
+          <button 
+            class="btn-code {{isSending ? 'btn-code-disabled' : ''}}" 
+            bindtap="sendCode" 
+            disabled="{{isSending}}"
+          >
+            <text class="code-text">{{sendText}}</text>
+          </button>
+        </view>
+      </view>
+      
+      <!-- 验证码 -->
+      <view class="input-group">
+        <view class="input-label">
+          <text class="label-icon">🔐</text>
+          <text class="label-text">短信验证码</text>
+        </view>
+        <view class="input-wrapper">
+          <input 
+            class="input-field" 
+            type="number" 
+            placeholder="请输入短信验证码" 
+            placeholder-class="input-placeholder"
+            bindinput="onInputCode"
+            maxlength="6"
+          />
+        </view>
+      </view>
+      
+      <!-- 账号 -->
+      <view class="input-group">
+        <view class="input-label">
+          <text class="label-icon">👤</text>
+          <text class="label-text">账号</text>
+        </view>
+        <view class="input-wrapper">
+          <input 
+            class="input-field" 
+            type="text" 
+            placeholder="请输入账号" 
+            placeholder-class="input-placeholder"
+            bindinput="onInputLoginName"
+          />
+        </view>
+      </view>
+      
+      <!-- 密码 -->
+      <view class="input-group">
+        <view class="input-label">
+          <text class="label-icon">🔒</text>
+          <text class="label-text">密码</text>
+        </view>
+        <view class="input-wrapper">
+          <input 
+            class="input-field" 
+            type="password" 
+            placeholder="请输入密码" 
+            placeholder-class="input-placeholder"
+            bindinput="onInputPassword"
+          />
+        </view>
+      </view>
+      
+      <!-- 昵称 -->
+      <view class="input-group">
+        <view class="input-label">
+          <text class="label-icon">✨</text>
+          <text class="label-text">昵称</text>
+        </view>
+        <view class="input-wrapper">
+          <input 
+            class="input-field" 
+            type="text" 
+            placeholder="请输入昵称" 
+            placeholder-class="input-placeholder"
+            bindinput="onInputNickname"
+          />
+        </view>
+      </view>
+      
+      <!-- 性别 -->
+      <view class="input-group">
+        <view class="input-label">
+          <text class="label-icon">🎭</text>
+          <text class="label-text">性别</text>
+        </view>
+        <view class="gender-selector">
+          <radio-group bindchange="onInputSex" class="radio-group">
+            <label class="gender-option {{sex==='0' ? 'gender-active' : ''}}">
+              <radio value="0" checked="{{sex==='0'}}" color="#0A84FF"/>
+              <text class="gender-text">男</text>
+            </label>
+            <label class="gender-option {{sex==='1' ? 'gender-active' : ''}}">
+              <radio value="1" checked="{{sex==='1'}}" color="#0A84FF"/>
+              <text class="gender-text">女</text>
+            </label>
+          </radio-group>
+        </view>
+      </view>
+      
+      <!-- 备注 -->
+      <view class="input-group">
+        <view class="input-label">
+          <text class="label-icon">📝</text>
+          <text class="label-text">备注 (选填)</text>
+        </view>
+        <view class="input-wrapper">
+          <input 
+            class="input-field" 
+            type="text" 
+            placeholder="请输入备注" 
+            placeholder-class="input-placeholder"
+            bindinput="onInputRemark"
+          />
+        </view>
+      </view>
+    </view>
+    
+    <!-- 注册按钮 -->
+    <button class="btn-primary" hover-class="btn-primary-hover" bindtap="registerUser">
+      <text class="btn-text">立即注册</text>
+    </button>
+    
+    <!-- 协议提示 -->
+    <view class="agreement">
+      <text class="agreement-text">注册即表示同意</text>
+      <text class="agreement-link">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link">《隐私政策》</text>
+    </view>
+  </view>
+</view>
